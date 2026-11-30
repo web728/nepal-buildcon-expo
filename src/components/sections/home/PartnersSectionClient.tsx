@@ -1,4 +1,3 @@
-
 "use client";
 
 import type { ReactNode } from "react";
@@ -42,6 +41,40 @@ const reveal: Variants = {
     },
   },
 };
+
+/* =========================
+   SUPPORTERS DATA
+   (naya logo add karna ho to bas yahan add karo)
+   scale: kisi logo ko chhota/bada dikhana ho to 0.8 – 1.2 try karo
+========================= */
+
+type Supporter = {
+  name: string;
+  src: string;
+  href?: string;
+  scale?: number;
+};
+
+const supporters: Supporter[] = [
+  {
+    name: "Laminar Tiles",
+    src: "/logos/laminar.png",
+    href: "https://laminartiles.com/",
+    scale: 1,
+  },
+  {
+    name: "HGA",
+    src: "/logos/hga-logo.png",
+    href: "https://hgarajkot.com/",
+    scale: 1,
+  },
+  {
+    name: "FCAN",
+    src: "/logos/fcan.png",
+    href: "https://fcan.org.np/",
+    scale: 1,
+  },
+];
 
 /* =========================
    ANIMATED SVG BACKGROUND
@@ -172,6 +205,76 @@ function PartnersBackground() {
 }
 
 /* =========================
+   SUPPORTER CARD
+   (teeno logos ke liye ek hi size / style)
+========================= */
+
+const CARD_CLASS =
+  "group relative flex h-[120px] w-full max-w-[320px] items-center justify-center rounded-2xl border border-[#111111]/[0.07] bg-white/90 px-6 py-5 shadow-[0_8px_28px_rgba(17,17,17,0.035)] outline-none transition-[border-color,box-shadow] duration-300 hover:border-[#982E21]/25 hover:shadow-[0_20px_44px_rgba(17,17,17,0.09)] sm:h-[132px] sm:max-w-none";
+
+function SupporterCard({
+  name,
+  src,
+  href,
+  scale = 1,
+}: Supporter) {
+  const reduceMotion = useReducedMotion();
+
+  const hover = reduceMotion
+    ? undefined
+    : { y: -5, scale: 1.025 };
+
+  const logo = (
+    <div className="relative h-full w-full">
+      <Image
+        src={src}
+        alt={name}
+        fill
+        sizes="(max-width: 640px) 260px, 240px"
+        className="object-contain"
+        style={{ transform: `scale(${scale})` }}
+      />
+    </div>
+  );
+
+  if (href) {
+    return (
+      <motion.a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Visit ${name} website (opens in a new tab)`}
+        whileHover={hover}
+        whileTap={
+          reduceMotion ? undefined : { scale: 0.985 }
+        }
+        transition={{ duration: 0.32, ease: EASE }}
+        className={`${CARD_CLASS} focus-visible:ring-2 focus-visible:ring-[#982E21] focus-visible:ring-offset-4`}
+      >
+        {logo}
+
+        <span
+          aria-hidden="true"
+          className="absolute bottom-3 right-3 text-[#982E21]/45 opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:opacity-100"
+        >
+          ↗
+        </span>
+      </motion.a>
+    );
+  }
+
+  return (
+    <motion.div
+      whileHover={hover}
+      transition={{ duration: 0.32, ease: EASE }}
+      className={CARD_CLASS}
+    >
+      {logo}
+    </motion.div>
+  );
+}
+
+/* =========================
    PROPS
 ========================= */
 
@@ -199,9 +302,7 @@ export function PartnersSectionClient({
       <Container className="relative z-10">
         <motion.div
           variants={stagger}
-          initial={
-            reduceMotion ? false : "hidden"
-          }
+          initial={reduceMotion ? false : "hidden"}
           whileInView="visible"
           viewport={{
             once: true,
@@ -239,9 +340,7 @@ export function PartnersSectionClient({
           <motion.div
             variants={reveal}
             whileHover={
-              reduceMotion
-                ? undefined
-                : { y: -4 }
+              reduceMotion ? undefined : { y: -4 }
             }
             transition={{
               duration: 0.35,
@@ -269,9 +368,7 @@ export function PartnersSectionClient({
             className="text-[clamp(1.45rem,2.5vw,2rem)] font-extrabold leading-[1.2] tracking-[-0.03em] text-[#171717]"
           >
             Supported{" "}
-            <span className="text-[#982E21]">
-              By
-            </span>
+            <span className="text-[#982E21]">By</span>
           </motion.h3>
 
           {/* SUPPORTER ACCENT */}
@@ -285,78 +382,19 @@ export function PartnersSectionClient({
             <span className="flex-1 bg-[#1C987A]" />
           </motion.div>
 
-        {/* SUPPORTED BY LOGOS */}
+          {/* SUPPORTED BY LOGOS */}
 
-<motion.div
-  variants={reveal}
-  className="mt-6 grid w-full max-w-[820px] grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 sm:gap-6"
->
-  {/* LAMINAR LOGO */}
-
-  <motion.a
-    href="https://laminartiles.com/"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Visit Laminar Tiles website (opens in a new tab)"
-    whileHover={
-      reduceMotion
-        ? undefined
-        : { y: -5, scale: 1.025 }
-    }
-    whileTap={
-      reduceMotion
-        ? undefined
-        : { scale: 0.985 }
-    }
-    transition={{
-      duration: 0.32,
-      ease: EASE,
-    }}
-    className="group relative flex min-h-[126px] w-full max-w-[340px] items-center justify-center rounded-2xl border border-[#111111]/[0.07] bg-white/90 px-6 py-5 shadow-[0_8px_28px_rgba(17,17,17,0.035)] outline-none transition-[border-color,box-shadow] duration-300 hover:border-[#982E21]/25 hover:shadow-[0_20px_44px_rgba(17,17,17,0.09)] focus-visible:ring-2 focus-visible:ring-[#982E21] focus-visible:ring-offset-4 sm:min-h-[148px] sm:max-w-[390px]"
-  >
-    <div className="relative h-[86px] w-full max-w-[280px] sm:h-[102px] sm:max-w-[310px]">
-      <Image
-        src="/logos/laminar.png"
-        alt="Laminar Tiles"
-        fill
-        sizes="(max-width: 640px) 280px, 310px"
-        className="object-contain"
-      />
-    </div>
-
-    <span
-      aria-hidden="true"
-      className="absolute bottom-3 right-3 text-[#982E21]/45 opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:opacity-100"
-    >
-      ↗
-    </span>
-  </motion.a>
-
-  {/* HGA LOGO */}
-
-  <motion.div
-    whileHover={
-      reduceMotion
-        ? undefined
-        : { y: -5, scale: 1.025 }
-    }
-    transition={{
-      duration: 0.32,
-      ease: EASE,
-    }}
-    className="group relative flex min-h-[126px] w-full max-w-[340px] items-center justify-center rounded-2xl border border-[#111111]/[0.07] bg-white/90 px-6 py-5 shadow-[0_8px_28px_rgba(17,17,17,0.035)] transition-[border-color,box-shadow] duration-300 hover:border-[#982E21]/25 hover:shadow-[0_20px_44px_rgba(17,17,17,0.09)] sm:min-h-[148px] sm:max-w-[390px]"
-  >
-    <div className="relative h-[86px] w-full max-w-[280px] sm:h-[102px] sm:max-w-[310px]">
-      <Image
-        src="/logos/hga-logo.png"
-        alt="HGA"
-        fill
-        sizes="(max-width: 640px) 280px, 310px"
-        className="object-contain"
-      />
-    </div>
-  </motion.div>
-</motion.div>
+          <motion.div
+            variants={reveal}
+            className="mt-7 grid w-full max-w-[920px] grid-cols-1 justify-items-center gap-4 sm:mt-9 sm:grid-cols-3 sm:gap-6"
+          >
+            {supporters.map((supporter) => (
+              <SupporterCard
+                key={supporter.name}
+                {...supporter}
+              />
+            ))}
+          </motion.div>
         </motion.div>
       </Container>
     </section>
