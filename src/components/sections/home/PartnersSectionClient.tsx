@@ -43,8 +43,7 @@ const reveal: Variants = {
 };
 
 /* =========================
-   SUPPORTERS DATA
-   (naya logo add karna ho to bas yahan add karo)
+   LOGOS DATA
    scale: kisi logo ko chhota/bada dikhana ho to 0.8 – 1.2 try karo
 ========================= */
 
@@ -55,13 +54,14 @@ type Supporter = {
   scale?: number;
 };
 
+const titlePartner: Supporter = {
+  name: "Laminar Tiles",
+  src: "/logos/laminar.png",
+  href: "https://laminartiles.com/",
+  scale: 1,
+};
+
 const supporters: Supporter[] = [
-  {
-    name: "Laminar Tiles",
-    src: "/logos/laminar.png",
-    href: "https://laminartiles.com/",
-    scale: 1,
-  },
   {
     name: "HGA",
     src: "/logos/hga-logo.png",
@@ -205,24 +205,73 @@ function PartnersBackground() {
 }
 
 /* =========================
-   SUPPORTER CARD
-   (teeno logos ke liye ek hi size / style)
+   SMALL HEADING (Title Partner / Supported By)
 ========================= */
 
-const CARD_CLASS =
-  "group relative flex h-[120px] w-full max-w-[320px] items-center justify-center rounded-2xl border border-[#111111]/[0.07] bg-white/90 px-6 py-5 shadow-[0_8px_28px_rgba(17,17,17,0.035)] outline-none transition-[border-color,box-shadow] duration-300 hover:border-[#982E21]/25 hover:shadow-[0_20px_44px_rgba(17,17,17,0.09)] sm:h-[132px] sm:max-w-none";
+function SubHeading({
+  first,
+  accent,
+}: {
+  first: string;
+  accent: string;
+}) {
+  return (
+    <>
+      <motion.h3
+        variants={reveal}
+        className="text-[clamp(1.45rem,2.5vw,2rem)] font-extrabold leading-[1.2] tracking-[-0.03em] text-[#171717]"
+      >
+        {first}{" "}
+        <span className="text-[#982E21]">{accent}</span>
+      </motion.h3>
 
-function SupporterCard({
+      <motion.div
+        variants={reveal}
+        aria-hidden="true"
+        className="mt-3 flex h-[3px] w-16 overflow-hidden rounded-full"
+      >
+        <span className="w-[72%] bg-[#982E21]" />
+        <span className="flex-1 bg-[#1C987A]" />
+      </motion.div>
+    </>
+  );
+}
+
+/* =========================
+   LOGO CARD
+   size="title"  -> Title Partner (card width logo jitni)
+   size="normal" -> Supported By (sab same size)
+========================= */
+
+const CARD_BASE =
+  "group relative flex items-center justify-center rounded-2xl border border-[#111111]/[0.07] bg-white/90 px-6 py-5 shadow-[0_8px_28px_rgba(17,17,17,0.035)] outline-none transition-[border-color,box-shadow] duration-300 hover:border-[#982E21]/25 hover:shadow-[0_20px_44px_rgba(17,17,17,0.09)]";
+
+const CARD_SIZE = {
+  normal:
+    "h-[120px] w-full max-w-[320px] sm:h-[132px] sm:max-w-none",
+  title:
+    "h-[120px] w-[240px] sm:h-[132px] sm:w-[280px]",
+} as const;
+
+const IMAGE_SIZES = {
+  normal: "(max-width: 640px) 260px, 240px",
+  title: "(max-width: 640px) 200px, 240px",
+} as const;
+
+function LogoCard({
   name,
   src,
   href,
   scale = 1,
-}: Supporter) {
+  size = "normal",
+}: Supporter & { size?: keyof typeof CARD_SIZE }) {
   const reduceMotion = useReducedMotion();
 
   const hover = reduceMotion
     ? undefined
     : { y: -5, scale: 1.025 };
+
+  const cardClass = `${CARD_BASE} ${CARD_SIZE[size]}`;
 
   const logo = (
     <div className="relative h-full w-full">
@@ -230,7 +279,7 @@ function SupporterCard({
         src={src}
         alt={name}
         fill
-        sizes="(max-width: 640px) 260px, 240px"
+        sizes={IMAGE_SIZES[size]}
         className="object-contain"
         style={{ transform: `scale(${scale})` }}
       />
@@ -249,7 +298,7 @@ function SupporterCard({
           reduceMotion ? undefined : { scale: 0.985 }
         }
         transition={{ duration: 0.32, ease: EASE }}
-        className={`${CARD_CLASS} focus-visible:ring-2 focus-visible:ring-[#982E21] focus-visible:ring-offset-4`}
+        className={`${cardClass} focus-visible:ring-2 focus-visible:ring-[#982E21] focus-visible:ring-offset-4`}
       >
         {logo}
 
@@ -267,7 +316,7 @@ function SupporterCard({
     <motion.div
       whileHover={hover}
       transition={{ duration: 0.32, ease: EASE }}
-      className={CARD_CLASS}
+      className={cardClass}
     >
       {logo}
     </motion.div>
@@ -353,7 +402,7 @@ export function PartnersSectionClient({
             </div>
           </motion.div>
 
-          {/* MINIMAL DIVIDER */}
+          {/* DIVIDER */}
 
           <motion.div
             variants={reveal}
@@ -361,37 +410,38 @@ export function PartnersSectionClient({
             className="my-11 h-px w-full max-w-[480px] bg-gradient-to-r from-transparent via-[#111111]/15 to-transparent sm:my-14"
           />
 
-          {/* SUPPORTED BY HEADING */}
+          {/* TITLE PARTNER */}
 
-          <motion.h3
+          <SubHeading first="Title" accent="Partner" />
+
+          <motion.div
             variants={reveal}
-            className="text-[clamp(1.45rem,2.5vw,2rem)] font-extrabold leading-[1.2] tracking-[-0.03em] text-[#171717]"
+            className="mt-7 flex w-full justify-center sm:mt-9"
           >
-            Supported{" "}
-            <span className="text-[#982E21]">By</span>
-          </motion.h3>
+            <LogoCard {...titlePartner} size="title" />
+          </motion.div>
 
-          {/* SUPPORTER ACCENT */}
+          {/* DIVIDER */}
 
           <motion.div
             variants={reveal}
             aria-hidden="true"
-            className="mt-3 flex h-[3px] w-16 overflow-hidden rounded-full"
-          >
-            <span className="w-[72%] bg-[#982E21]" />
-            <span className="flex-1 bg-[#1C987A]" />
-          </motion.div>
+            className="my-11 h-px w-full max-w-[480px] bg-gradient-to-r from-transparent via-[#111111]/15 to-transparent sm:my-14"
+          />
 
-          {/* SUPPORTED BY LOGOS */}
+          {/* SUPPORTED BY */}
+
+          <SubHeading first="Supported" accent="By" />
 
           <motion.div
             variants={reveal}
-            className="mt-7 grid w-full max-w-[920px] grid-cols-1 justify-items-center gap-4 sm:mt-9 sm:grid-cols-3 sm:gap-6"
+            className="mt-7 grid w-full max-w-[680px] grid-cols-1 justify-items-center gap-4 sm:mt-9 sm:grid-cols-2 sm:gap-6"
           >
             {supporters.map((supporter) => (
-              <SupporterCard
+              <LogoCard
                 key={supporter.name}
                 {...supporter}
+                size="normal"
               />
             ))}
           </motion.div>
