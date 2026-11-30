@@ -78,7 +78,7 @@ const supporters: Supporter[] = [
 
 const supportingAssociation: Supporter = {
   name: "HGA",
-  src: "/logos/SA.png",
+  src: "/logos/sa.png",
   href: "https://hgarajkot.com/",
   scale: 1,
 };
