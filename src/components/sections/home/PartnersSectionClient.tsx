@@ -63,18 +63,25 @@ const titlePartner: Supporter = {
 
 const supporters: Supporter[] = [
   {
-    name: "HGA",
-    src: "/logos/hga-logo.png",
-    href: "https://hgarajkot.com/",
+    name: "Idea Nepal",
+    src: "/logos/sb1.png",
+    href: "https://ideanp.com/",
     scale: 1,
   },
   {
     name: "FCAN",
-    src: "/logos/fcan.png",
+    src: "/logos/sb2.png",
     href: "https://fcan.org.np/",
     scale: 1,
   },
 ];
+
+const supportingAssociation: Supporter = {
+  name: "HGA",
+  src: "/logos/SA.png",
+  href: "https://hgarajkot.com/",
+  scale: 1,
+};
 
 /* =========================
    ANIMATED SVG BACKGROUND
@@ -205,7 +212,8 @@ function PartnersBackground() {
 }
 
 /* =========================
-   SMALL HEADING (Title Partner / Supported By)
+   SMALL HEADING
+   (Title Partner / Supported By / Supporting Associations)
 ========================= */
 
 function SubHeading({
@@ -238,8 +246,22 @@ function SubHeading({
 }
 
 /* =========================
+   DIVIDER
+========================= */
+
+function SectionDivider() {
+  return (
+    <motion.div
+      variants={reveal}
+      aria-hidden="true"
+      className="my-11 h-px w-full max-w-[480px] bg-gradient-to-r from-transparent via-[#111111]/15 to-transparent sm:my-14"
+    />
+  );
+}
+
+/* =========================
    LOGO CARD
-   size="title"  -> Title Partner (card width logo jitni)
+   size="single" -> Title Partner / Supporting Associations (akela logo)
    size="normal" -> Supported By (sab same size)
 ========================= */
 
@@ -249,13 +271,13 @@ const CARD_BASE =
 const CARD_SIZE = {
   normal:
     "h-[120px] w-full max-w-[320px] sm:h-[132px] sm:max-w-none",
-  title:
+  single:
     "h-[120px] w-[240px] sm:h-[132px] sm:w-[280px]",
 } as const;
 
 const IMAGE_SIZES = {
   normal: "(max-width: 640px) 260px, 240px",
-  title: "(max-width: 640px) 200px, 240px",
+  single: "(max-width: 640px) 200px, 240px",
 } as const;
 
 function LogoCard({
@@ -402,13 +424,7 @@ export function PartnersSectionClient({
             </div>
           </motion.div>
 
-          {/* DIVIDER */}
-
-          <motion.div
-            variants={reveal}
-            aria-hidden="true"
-            className="my-11 h-px w-full max-w-[480px] bg-gradient-to-r from-transparent via-[#111111]/15 to-transparent sm:my-14"
-          />
+          <SectionDivider />
 
           {/* TITLE PARTNER */}
 
@@ -418,16 +434,10 @@ export function PartnersSectionClient({
             variants={reveal}
             className="mt-7 flex w-full justify-center sm:mt-9"
           >
-            <LogoCard {...titlePartner} size="title" />
+            <LogoCard {...titlePartner} size="single" />
           </motion.div>
 
-          {/* DIVIDER */}
-
-          <motion.div
-            variants={reveal}
-            aria-hidden="true"
-            className="my-11 h-px w-full max-w-[480px] bg-gradient-to-r from-transparent via-[#111111]/15 to-transparent sm:my-14"
-          />
+          <SectionDivider />
 
           {/* SUPPORTED BY */}
 
@@ -444,6 +454,25 @@ export function PartnersSectionClient({
                 size="normal"
               />
             ))}
+          </motion.div>
+
+          <SectionDivider />
+
+          {/* SUPPORTING ASSOCIATIONS */}
+
+          <SubHeading
+            first="Supporting"
+            accent="Associations"
+          />
+
+          <motion.div
+            variants={reveal}
+            className="mt-7 flex w-full justify-center sm:mt-9"
+          >
+            <LogoCard
+              {...supportingAssociation}
+              size="single"
+            />
           </motion.div>
         </motion.div>
       </Container>
