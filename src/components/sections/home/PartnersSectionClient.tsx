@@ -62,30 +62,32 @@ const titlePartner: Supporter = {
 };
 
 const supporters: Supporter[] = [
-   {
-    name: "FCAN",
-    src: "/logos/sb2.png",
-    href: "https://fcan.org.np/",
-    scale: 1,
-  },
-  {
+    {
     name: "Idea Nepal",
     src: "/logos/sb4.png",
     href: "",
     scale: 1,
   }, 
-   {
-    name: "Idea Nepal",
-    src: "/logos/sb1.png",
-    href: "https://ideanp.com/",
+  {
+    name: "FCAN",
+    src: "/logos/sb2.png",
+    href: "https://fcan.org.np/",
     scale: 1,
   },
+ 
+ 
   {
     name: "SCAEF",
     src: "/logos/sb3.png",
     href: "https://www.neanepal.org.np/",
     scale: 1,
   }, 
+    {
+    name: "Idea Nepal",
+    src: "/logos/sb1.png",
+    href: "https://ideanp.com/",
+    scale: 1,
+  },
  
 ];
 
