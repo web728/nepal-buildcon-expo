@@ -65,7 +65,7 @@ const supporters: Supporter[] = [
     {
     name: "Idea Nepal",
     src: "/logos/sb4.png",
-    href: "",
+    href: "https://www.neanepal.org.np/",
     scale: 1,
   }, 
   {
@@ -79,7 +79,7 @@ const supporters: Supporter[] = [
   {
     name: "SCAEF",
     src: "/logos/sb3.png",
-    href: "https://www.neanepal.org.np/",
+    href: "https://scaef.org.np/",
     scale: 1,
   }, 
     {
@@ -88,15 +88,15 @@ const supporters: Supporter[] = [
     href: "https://ideanp.com/",
     scale: 1,
   },
- 
-];
-
-const supportingAssociation: Supporter = {
+  {
   name: "HGA",
   src: "/logos/sa.png",
   href: "https://hgarajkot.com/",
   scale: 1,
-};
+},
+ 
+];
+
 
 /* =========================
    ANIMATED SVG BACKGROUND
@@ -471,24 +471,10 @@ export function PartnersSectionClient({
             ))}
           </motion.div>
 
-          <SectionDivider />
 
-          {/* SUPPORTING ASSOCIATIONS */}
+      
 
-          <SubHeading
-            first="Supporting"
-            accent="Associations"
-          />
-
-          <motion.div
-            variants={reveal}
-            className="mt-7 flex w-full justify-center sm:mt-9"
-          >
-            <LogoCard
-              {...supportingAssociation}
-              size="single"
-            />
-          </motion.div>
+        
         </motion.div>
       </Container>
     </section>
