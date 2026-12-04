@@ -91,14 +91,14 @@ export const mainNav: NavItem[] = [
         description: "Event photos and video highlights.",
       },
       {
-        label: "Downloads",
+        label: "Brochure",
         href: "/downloads",
         description: "Exhibition brochure and published resources.",
       },
       {
-        label: "2026 Post-Show Report",
+        label: "Post-Show Report",
         href: POST_SHOW_REPORT_URL,
-        description: "Download the 11th edition post-show report (PDF).",
+        description: "Download the 12th edition post-show report (PDF).",
         download: true,
       },
     ],
