@@ -62,41 +62,37 @@ const titlePartner: Supporter = {
 };
 
 const supporters: Supporter[] = [
-    {
-    name: "Idea Nepal",
-    src: "/logos/sb4.png",
+  {
+    name: "Nepal Engineer's Association",
+    src: "/logos/nepal-assosiation.png",
     href: "https://www.neanepal.org.np/",
     scale: 1,
-  }, 
+  },
   {
     name: "FCAN",
-    src: "/logos/sb2.png",
+    src: "/logos/fca-nepal.png",
     href: "https://fcan.org.np/",
     scale: 1,
   },
- 
- 
   {
     name: "SCAEF",
-    src: "/logos/sb3.png",
+    src: "/logos/scaef-nepal.png",
     href: "https://scaef.org.np/",
     scale: 1,
-  }, 
-    {
+  },
+  {
     name: "Idea Nepal",
-    src: "/logos/sb1.png",
+    src: "/logos/idea-nepal.png",
     href: "https://ideanp.com/",
     scale: 1,
   },
   {
-  name: "HGA",
-  src: "/logos/sa.png",
-  href: "https://hgarajkot.com/",
-  scale: 1,
-},
- 
+    name: "HGA",
+    src: "/logos/gujrat.png",
+    href: "https://hgarajkot.com/",
+    scale: 1,
+  },
 ];
-
 
 /* =========================
    ANIMATED SVG BACKGROUND
@@ -276,7 +272,7 @@ function SectionDivider() {
 
 /* =========================
    LOGO CARD
-   size="single" -> Title Partner / Supporting Associations (akela logo)
+   size="single" -> Title Partner (akela logo)
    size="normal" -> Supported By (sab same size)
 ========================= */
 
@@ -285,13 +281,13 @@ const CARD_BASE =
 
 const CARD_SIZE = {
   normal:
-    "h-[120px] w-full max-w-[320px] sm:h-[132px] sm:max-w-none",
+    "h-[120px] w-full max-w-[320px] sm:h-[132px] sm:w-[200px] sm:max-w-none",
   single:
     "h-[120px] w-[240px] sm:h-[132px] sm:w-[280px]",
 } as const;
 
 const IMAGE_SIZES = {
-  normal: "(max-width: 640px) 260px, 240px",
+  normal: "(max-width: 640px) 260px, 160px",
   single: "(max-width: 640px) 200px, 240px",
 } as const;
 
@@ -458,9 +454,17 @@ export function PartnersSectionClient({
 
           <SubHeading first="Supported" accent="By" />
 
+          {/*
+            3 upar + 2 neeche (beech me):
+            flex-wrap + justify-center, max-w-[680px] me 3 cards (200px x 3 + gap) fit hote hain.
+
+            Agar sab 5 ek hi row me chahiye (desktop pe), is className ko replace karo:
+            "mt-7 flex w-full flex-wrap justify-center gap-4 sm:mt-9 sm:gap-5 lg:w-[min(1100px,92vw)] lg:flex-nowrap"
+            aur CARD_SIZE.normal me sm:w-[200px] ke baad lg:w-[196px] add karo.
+          */}
           <motion.div
             variants={reveal}
-            className="mt-7 grid w-full max-w-[680px] grid-cols-1 justify-items-center gap-4 sm:mt-9 sm:grid-cols-2 sm:gap-6"
+            className="mt-7 flex w-full max-w-[680px] flex-wrap justify-center gap-4 sm:mt-9 sm:gap-6"
           >
             {supporters.map((supporter) => (
               <LogoCard
@@ -470,11 +474,6 @@ export function PartnersSectionClient({
               />
             ))}
           </motion.div>
-
-
-      
-
-        
         </motion.div>
       </Container>
     </section>
