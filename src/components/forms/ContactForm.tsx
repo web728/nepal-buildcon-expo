@@ -14,6 +14,7 @@ import { FieldWrapper, inputClasses } from "./fields";
 import { SuccessPanel } from "./SuccessPanel";
 import { useLeadSubmit, getUtmFromLocation } from "@/hooks/useLeadSubmit";
 import { countries } from "@/data/countries";
+import { countryWithDialCode, dialCode } from "@/lib/validation/phoneValidation";
 
 const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY?.trim() ?? "";
 
@@ -31,6 +32,9 @@ export function ContactForm({
 
   const {
     register,
+    watch,
+    getValues,
+    trigger,
     handleSubmit,
     formState: { errors },
   } = useForm<ContactEnquiryInput>({
@@ -83,16 +87,19 @@ export function ContactForm({
           <input id="contact-company" autoComplete="organization" className={inputClasses(!!errors.company)} {...register("company")} />
         </FieldWrapper>
         <FieldWrapper label="Country" htmlFor="contact-country" required error={errors.country}>
-          <select id="contact-country" defaultValue="" className={inputClasses(!!errors.country)} {...register("country")}>
+          <select id="contact-country" defaultValue="" className={inputClasses(!!errors.country)} {...register("country", { onChange: () => { if (getValues("mobile")) void trigger("mobile"); } })}>
             <option value="" disabled>Select country</option>
-            {countries.map((country) => <option key={country} value={country}>{country}</option>)}
+            {countries.map((country) => <option key={country} value={country}>{countryWithDialCode(country)}</option>)}
           </select>
         </FieldWrapper>
         <FieldWrapper label="Email" htmlFor="contact-email" required error={errors.email}>
           <input id="contact-email" type="email" autoComplete="email" className={inputClasses(!!errors.email)} {...register("email")} />
         </FieldWrapper>
         <FieldWrapper label="Mobile / WhatsApp" htmlFor="contact-mobile" required error={errors.mobile}>
-          <input id="contact-mobile" type="tel" autoComplete="tel" className={inputClasses(!!errors.mobile)} {...register("mobile")} />
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="shrink-0 text-sm font-semibold text-brand-dark" aria-label="Country calling code">{dialCode(watch("country")) || "—"}</span>
+            <input id="contact-mobile" type="tel" inputMode="tel" disabled={!dialCode(watch("country"))} autoComplete="tel-national" className={inputClasses(!!errors.mobile)} {...register("mobile")} />
+          </div>
         </FieldWrapper>
         <FieldWrapper label="Enquiry Type" htmlFor="contact-interest" required error={errors.interest}>
           <select id="contact-interest" defaultValue={defaultInterest ?? ""} className={inputClasses(!!errors.interest)} {...register("interest")}>

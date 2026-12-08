@@ -16,6 +16,7 @@ import { FieldWrapper, inputClasses } from "./fields";
 import { SuccessPanel } from "./SuccessPanel";
 import { useLeadSubmit, getUtmFromLocation } from "@/hooks/useLeadSubmit";
 import { countries } from "@/data/countries";
+import { countryWithDialCode, dialCode } from "@/lib/validation/phoneValidation";
 import { exhibitionSectors } from "@/data/exhibitionProfile";
 
 const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY?.trim() ?? "";
@@ -39,7 +40,11 @@ export function VisitorRegistrationForm() {
   const recaptchaRef = useRef<ReCAPTCHA>(null);
   const { submit, status, referenceId, errorMessage } = useLeadSubmit("/api/visitor-registration");
 
-  const { register, handleSubmit, control, formState: { errors } } = useForm<VisitorRegistrationInput>({
+  const { register,
+    watch,
+    getValues,
+    trigger,
+    handleSubmit, control, formState: { errors } } = useForm<VisitorRegistrationInput>({
     resolver: zodResolver(visitorRegistrationSchema),
     defaultValues: { productsInterested: [] },
   });
@@ -95,9 +100,9 @@ export function VisitorRegistrationForm() {
             <input id="visitor-company" autoComplete="organization" className={inputClasses(!!errors.company)} {...register("company")} />
           </FieldWrapper>
           <FieldWrapper label="Country" htmlFor="visitor-country" required error={errors.country}>
-            <select id="visitor-country" className={inputClasses(!!errors.country)} defaultValue="" {...register("country")}>
+            <select id="visitor-country" className={inputClasses(!!errors.country)} defaultValue="" {...register("country", { onChange: () => { if (getValues("mobile")) void trigger("mobile"); } })}>
               <option value="" disabled>Select country</option>
-              {countries.map((country) => <option key={country} value={country}>{country}</option>)}
+              {countries.map((country) => <option key={country} value={country}>{countryWithDialCode(country)}</option>)}
             </select>
           </FieldWrapper>
           <FieldWrapper label="City" htmlFor="visitor-city" required error={errors.city}>
@@ -107,7 +112,10 @@ export function VisitorRegistrationForm() {
             <input id="visitor-email" type="email" autoComplete="email" className={inputClasses(!!errors.email)} {...register("email")} />
           </FieldWrapper>
           <FieldWrapper label="Mobile / WhatsApp" htmlFor="visitor-mobile" required error={errors.mobile}>
-            <input id="visitor-mobile" type="tel" autoComplete="tel" className={inputClasses(!!errors.mobile)} {...register("mobile")} />
+            <div className="flex min-w-0 items-center gap-2">
+            <span className="shrink-0 text-sm font-semibold text-brand-dark" aria-label="Country calling code">{dialCode(watch("country")) || "—"}</span>
+            <input id="visitor-mobile" type="tel" inputMode="tel" disabled={!dialCode(watch("country"))} autoComplete="tel-national" className={inputClasses(!!errors.mobile)} {...register("mobile")} />
+          </div>
           </FieldWrapper>
           <FieldWrapper label="Nature of Business" htmlFor="visitor-natureOfBusiness" required error={errors.natureOfBusiness} className="sm:col-span-2">
             <select id="visitor-natureOfBusiness" defaultValue="" className={inputClasses(!!errors.natureOfBusiness)} {...register("natureOfBusiness")}>

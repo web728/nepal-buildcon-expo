@@ -9,6 +9,7 @@ import { FieldWrapper, inputClasses } from "./fields";
 import { SuccessPanel } from "./SuccessPanel";
 import { useLeadSubmit, getUtmFromLocation } from "@/hooks/useLeadSubmit";
 import { countries } from "@/data/countries";
+import { countryWithDialCode, dialCode } from "@/lib/validation/phoneValidation";
 
 export function PartnerEnquiryForm() {
   const [startedAt] = useState(() => Date.now());
@@ -19,6 +20,9 @@ export function PartnerEnquiryForm() {
 
   const {
     register,
+    watch,
+    getValues,
+    trigger,
     handleSubmit,
     formState: { errors },
   } = useForm<PartnerEnquiryInput>({
@@ -64,114 +68,48 @@ export function PartnerEnquiryForm() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <FieldWrapper label="Organisation Name" htmlFor="organisation" required error={errors.organisation}>
-          <input
-            id="organisation"
-            placeholder="e.g. Nepal construction industry association"
-            className={inputClasses(!!errors.organisation)}
-            {...register("organisation")}
-          />
+          <input id="organisation" placeholder="e.g. Nepal construction industry association" className={inputClasses(!!errors.organisation)} {...register("organisation")} />
         </FieldWrapper>
-
         <FieldWrapper label="Organisation Type" htmlFor="organisationType" required error={errors.organisationType}>
-          <input
-            id="organisationType"
-            placeholder="e.g. Trade Association, Ministry, Media"
-            className={inputClasses(!!errors.organisationType)}
-            {...register("organisationType")}
-          />
+          <input id="organisationType" placeholder="e.g. Trade Association, Ministry, Media" className={inputClasses(!!errors.organisationType)} {...register("organisationType")} />
         </FieldWrapper>
-
         <FieldWrapper label="Country" htmlFor="country" required error={errors.country}>
-          <select id="country" className={inputClasses(!!errors.country)} {...register("country")} defaultValue="">
+          <select id="country" className={inputClasses(!!errors.country)} {...register("country", { onChange: () => { if (getValues("phone")) void trigger("phone"); } })} defaultValue="">
             <option value="" disabled>Select base country</option>
             {countries.map((c) => (
-              <option key={c} value={c}>{c}</option>
+              <option key={c} value={c}>{countryWithDialCode(c)}</option>
             ))}
           </select>
         </FieldWrapper>
-
         <FieldWrapper label="Website URL" htmlFor="website" error={errors.website}>
-          <input
-            id="website"
-            placeholder="https://example.org"
-            className={inputClasses(!!errors.website)}
-            {...register("website")}
-          />
+          <input id="website" placeholder="https://example.org" className={inputClasses(!!errors.website)} {...register("website")} />
         </FieldWrapper>
-
         <FieldWrapper label="Contact Person" htmlFor="contactPerson" required error={errors.contactPerson}>
-          <input
-            id="contactPerson"
-            placeholder="Full Name"
-            className={inputClasses(!!errors.contactPerson)}
-            {...register("contactPerson")}
-          />
+          <input id="contactPerson" placeholder="Full Name" className={inputClasses(!!errors.contactPerson)} {...register("contactPerson")} />
         </FieldWrapper>
-
         <FieldWrapper label="Designation / Role" htmlFor="designation" error={errors.designation}>
-          <input
-            id="designation"
-            placeholder="e.g. Secretary General, Director"
-            className={inputClasses(!!errors.designation)}
-            {...register("designation")}
-          />
+          <input id="designation" placeholder="e.g. Secretary General, Director" className={inputClasses(!!errors.designation)} {...register("designation")} />
         </FieldWrapper>
-
         <FieldWrapper label="Corporate Email" htmlFor="email" required error={errors.email}>
-          <input
-            id="email"
-            type="email"
-            placeholder="partner@organisation.org"
-            className={inputClasses(!!errors.email)}
-            {...register("email")}
-          />
+          <input id="email" type="email" placeholder="partner@organisation.org" className={inputClasses(!!errors.email)} {...register("email")} />
         </FieldWrapper>
-
         <FieldWrapper label="Phone / Mobile" htmlFor="phone" required error={errors.phone}>
-          <input
-            id="phone"
-            type="tel"
-            placeholder="+977 / +91 ..."
-            className={inputClasses(!!errors.phone)}
-            {...register("phone")}
-          />
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="shrink-0 text-sm font-semibold text-brand-dark" aria-label="Country calling code">{dialCode(watch("country")) || "—"}</span>
+            <input id="phone" type="tel" inputMode="tel" disabled={!dialCode(watch("country"))} placeholder="Phone number" className={inputClasses(!!errors.phone)} {...register("phone")} />
+          </div>
         </FieldWrapper>
-
         <FieldWrapper label="Approximate Membership" htmlFor="approximateMembership" error={errors.approximateMembership}>
-          <input
-            id="approximateMembership"
-            placeholder="e.g. 500+ Corporate Members"
-            className={inputClasses()}
-            {...register("approximateMembership")}
-          />
+          <input id="approximateMembership" placeholder="e.g. 500+ Corporate Members" className={inputClasses()} {...register("approximateMembership")} />
         </FieldWrapper>
-
         <FieldWrapper label="Industry Sector Represented" htmlFor="industryRepresented" error={errors.industryRepresented}>
-          <input
-            id="industryRepresented"
-            placeholder="e.g. Architecture, Civil Contractors"
-            className={inputClasses()}
-            {...register("industryRepresented")}
-          />
+          <input id="industryRepresented" placeholder="e.g. Architecture, Civil Contractors" className={inputClasses()} {...register("industryRepresented")} />
         </FieldWrapper>
-
         <FieldWrapper label="Nature of Partnership" htmlFor="natureOfEnquiry" required error={errors.natureOfEnquiry} className="sm:col-span-2">
-          <input
-            id="natureOfEnquiry"
-            placeholder="e.g. Trade Delegation Hosting, Media Coverage, Institutional Support"
-            className={inputClasses(!!errors.natureOfEnquiry)}
-            {...register("natureOfEnquiry")}
-          />
+          <input id="natureOfEnquiry" placeholder="e.g. Trade Delegation Hosting, Media Coverage, Institutional Support" className={inputClasses(!!errors.natureOfEnquiry)} {...register("natureOfEnquiry")} />
         </FieldWrapper>
-
         <FieldWrapper label="Proposed Collaboration Message" htmlFor="message" error={errors.message} className="sm:col-span-2">
-          <textarea
-            id="message"
-            rows={3}
-            placeholder="Outline how your organization would like to collaborate with Nepal Buildcon 2027..."
-            className={inputClasses()}
-            {...register("message")}
-          />
+          <textarea id="message" rows={3} placeholder="Outline how your organization would like to collaborate with Nepal Buildcon 2027..." className={inputClasses()} {...register("message")} />
         </FieldWrapper>
       </div>
 

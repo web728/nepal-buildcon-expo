@@ -18,6 +18,7 @@ import { FieldWrapper, inputClasses } from "./fields";
 import { SuccessPanel } from "./SuccessPanel";
 import { useLeadSubmit, getUtmFromLocation } from "@/hooks/useLeadSubmit";
 import { countries } from "@/data/countries";
+import { countryWithDialCode, dialCode } from "@/lib/validation/phoneValidation";
 import { exhibitionSectors } from "@/data/exhibitionProfile";
 
 const RED = "#982E21";
@@ -44,6 +45,9 @@ export function BookStandForm() {
 
   const {
     register,
+    watch,
+    getValues,
+    trigger,
     handleSubmit,
     control,
     setValue,
@@ -97,9 +101,9 @@ export function BookStandForm() {
             <input id="stand-company" autoComplete="organization" className={inputClasses(!!errors.companyName)} {...register("companyName")} />
           </FieldWrapper>
           <FieldWrapper label="Country" htmlFor="stand-country" required error={errors.country}>
-            <select id="stand-country" defaultValue="" className={inputClasses(!!errors.country)} {...register("country")}>
+            <select id="stand-country" defaultValue="" className={inputClasses(!!errors.country)} {...register("country", { onChange: () => { if (getValues("mobile")) void trigger("mobile"); } })}>
               <option value="" disabled>Select country</option>
-              {countries.map(country => <option key={country} value={country}>{country}</option>)}
+              {countries.map(country => <option key={country} value={country}>{countryWithDialCode(country)}</option>)}
             </select>
           </FieldWrapper>
           <FieldWrapper label="City" htmlFor="stand-city" error={errors.city}>
@@ -132,7 +136,10 @@ export function BookStandForm() {
             <input id="stand-email" type="email" autoComplete="email" className={inputClasses(!!errors.email)} {...register("email")} />
           </FieldWrapper>
           <FieldWrapper label="Mobile / WhatsApp" htmlFor="stand-mobile" required error={errors.mobile} className="sm:col-span-2">
-            <input id="stand-mobile" type="tel" autoComplete="tel" className={inputClasses(!!errors.mobile)} {...register("mobile")} />
+            <div className="flex min-w-0 items-center gap-2">
+            <span className="shrink-0 text-sm font-semibold text-brand-dark" aria-label="Country calling code">{dialCode(watch("country")) || "—"}</span>
+            <input id="stand-mobile" type="tel" inputMode="tel" disabled={!dialCode(watch("country"))} autoComplete="tel-national" className={inputClasses(!!errors.mobile)} {...register("mobile")} />
+          </div>
           </FieldWrapper>
         </div>
       </FormSection>
