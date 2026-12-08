@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 // Loose but sane phone validation: digits, spaces, +, -, () — 7 to 20 chars.
+// Retained unchanged for compatibility. The five updated forms use phoneValidation.ts.
 export const phoneSchema = z
   .string()
   .trim()

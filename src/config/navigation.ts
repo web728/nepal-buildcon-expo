@@ -76,7 +76,7 @@ export const mainNav: NavItem[] = [
       },
       {
         label: "Register to Visit",
-        href: "/register-to-visit",
+        href: "https://exporegistration.in/nepalbuildconexpo-visitor.aspx",
         description: "Get your free visitor pass.",
       },
     ],
@@ -121,7 +121,10 @@ export const footerNav = {
   visit: [
     { label: "Why Visit", href: "/visit" },
     { label: "Visitor Profile", href: "/visitor-profile" },
-    { label: "Free Registration", href: "/register-to-visit" },
+    {
+      label: "Free Registration",
+      href: "https://exporegistration.in/nepalbuildconexpo-visitor.aspx",
+    },
   ],
   information: [
     { label: "Gallery", href: "/gallery" },

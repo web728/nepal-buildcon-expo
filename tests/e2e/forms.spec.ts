@@ -1,16 +1,24 @@
 import { test, expect } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem("nepal_buildcon_intro_shown", "true"));
+  await page.addInitScript(() =>
+    sessionStorage.setItem("nepal_buildcon_intro_shown", "true"),
+  );
 });
 
-test("book a stand form shows validation errors on empty submit", async ({ page }) => {
+test("book a stand form shows validation errors on empty submit", async ({
+  page,
+}) => {
   await page.goto("/book-a-stand");
-  await page.getByRole("button", { name: "Submit Exhibitor Application" }).click();
+  await page
+    .getByRole("button", { name: "Submit Exhibitor Application" })
+    .click();
   await expect(page.getByText("Enter your company name")).toBeVisible();
 });
 
-test("book a stand form submits successfully with mocked API", async ({ page }) => {
+test("book a stand form submits successfully with mocked API", async ({
+  page,
+}) => {
   test.skip(
     true,
     "The production reCAPTCHA site key rejects localhost; live submission is verified after configuring the deployment domain.",
@@ -23,7 +31,9 @@ test("book a stand form submits successfully with mocked API", async ({ page }) 
     });
   });
   await page.route("**/api/exhibitor-enquiry", async (route) => {
-    await route.fulfill({ json: { success: true, referenceId: "NBEX-TEST01" } });
+    await route.fulfill({
+      json: { success: true, referenceId: "NBEX-TEST01" },
+    });
   });
 
   await page.goto("/book-a-stand");
@@ -52,7 +62,9 @@ test("book a stand form submits successfully with mocked API", async ({ page }) 
   await page.getByLabel("Mobile / WhatsApp").fill("+9779800000000");
   await page.getByLabel("Product Category").selectOption({ index: 1 });
   await page.getByRole("button", { name: /Shell Scheme/ }).click();
-  await page.getByLabel("Products / Services").fill("Cement and building materials");
+  await page
+    .getByLabel("Products / Services")
+    .fill("Cement and building materials");
   await page.getByRole("button", { name: "18 sqm", exact: true }).click();
 
   // On the touch-emulated mobile-chrome project, Playwright's actionability
@@ -97,17 +109,25 @@ test("book a stand form submits successfully with mocked API", async ({ page }) 
   expect(captchaCompleted).toBe(true);
 
   // Same mobile-chrome-only hit-test race as above — force bypasses it.
-  await page.getByRole("button", { name: "Submit Exhibitor Application" }).click({ force: true });
+  await page
+    .getByRole("button", { name: "Submit Exhibitor Application" })
+    .click({ force: true });
   await expect(page.getByText("NBEX-TEST01")).toBeVisible();
 });
 
-test("visitor registration form shows validation errors on empty submit", async ({ page }) => {
-  await page.goto("/register-to-visit");
-  await page.getByRole("button", { name: "Complete Visitor Registration" }).click();
+test("visitor registration form shows validation errors on empty submit", async ({
+  page,
+}) => {
+  await page.goto("https://exporegistration.in/nepalbuildconexpo-visitor.aspx");
+  await page
+    .getByRole("button", { name: "Complete Visitor Registration" })
+    .click();
   await expect(page.getByText("Enter your first name")).toBeVisible();
 });
 
-test("contact form shows validation errors on empty submit", async ({ page }) => {
+test("contact form shows validation errors on empty submit", async ({
+  page,
+}) => {
   await page.goto("/contact");
   await page.getByRole("button", { name: "Send Message" }).click();
   await expect(page.getByText("Enter your name")).toBeVisible();

@@ -1,21 +1,31 @@
 import { test, expect } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem("nepal_buildcon_intro_shown", "true"));
+  await page.addInitScript(() =>
+    sessionStorage.setItem("nepal_buildcon_intro_shown", "true"),
+  );
 });
 
-test("homepage remains within the viewport at target breakpoints", async ({ page }) => {
+test("homepage remains within the viewport at target breakpoints", async ({
+  page,
+}) => {
   const widths = [320, 375, 390, 414, 768, 1024, 1280, 1440, 1920];
 
   for (const width of widths) {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: /Nepal Buildcon/i }).first()).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /Nepal Buildcon/i }).first(),
+    ).toBeVisible();
 
     const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
     );
-    expect(overflow, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(1);
+    expect(overflow, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(
+      1,
+    );
   }
 });
 
@@ -31,7 +41,7 @@ test("all public routes return successful responses", async ({ page }) => {
     "/exhibitors",
     "/visit",
     "/who-should-visit",
-    "/register-to-visit",
+    "https://exporegistration.in/nepalbuildconexpo-visitor.aspx",
     "/plan-your-visit",
     "/venue",
     "/partners",

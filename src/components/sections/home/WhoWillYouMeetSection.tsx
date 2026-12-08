@@ -1,12 +1,7 @@
-
 "use client";
 
 import Link from "next/link";
-import {
-  motion,
-  useReducedMotion,
-  type Variants,
-} from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 
 import { Container } from "@/components/ui/Container";
 
@@ -106,12 +101,7 @@ const VISITOR_PILLARS = [
     num: "03",
     title: "Importers & Distributors",
     subtitle: "Supply Chain & Wholesalers",
-    tags: [
-      "Importers",
-      "Wholesalers",
-      "Hardware Merchants",
-      "Trade Buyers",
-    ],
+    tags: ["Importers", "Wholesalers", "Hardware Merchants", "Trade Buyers"],
     icon: "M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
   },
   {
@@ -129,11 +119,7 @@ const VISITOR_PILLARS = [
     num: "05",
     title: "Industrial & Institutional",
     subtitle: "Public & Private Sector",
-    tags: [
-      "Manufacturing Plants",
-      "Utilities & Energy",
-      "Government Bodies",
-    ],
+    tags: ["Manufacturing Plants", "Utilities & Energy", "Government Bodies"],
     icon: "M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10",
   },
 ];
@@ -155,8 +141,7 @@ function VisitorBackground() {
       <div
         className="absolute inset-0 opacity-[0.035]"
         style={{
-          backgroundImage:
-            "radial-gradient(#111111 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(#111111 1px, transparent 1px)",
           backgroundSize: "34px 34px",
         }}
       />
@@ -173,11 +158,7 @@ function VisitorBackground() {
           style={{
             transformOrigin: "1390px 100px",
           }}
-          animate={
-            reduceMotion
-              ? undefined
-              : { rotate: 360 }
-          }
+          animate={reduceMotion ? undefined : { rotate: 360 }}
           transition={{
             duration: 110,
             repeat: Infinity,
@@ -219,11 +200,7 @@ function VisitorBackground() {
           style={{
             transformOrigin: "50px 870px",
           }}
-          animate={
-            reduceMotion
-              ? undefined
-              : { rotate: -360 }
-          }
+          animate={reduceMotion ? undefined : { rotate: -360 }}
           transition={{
             duration: 135,
             repeat: Infinity,
@@ -280,18 +257,8 @@ function VisitorBackground() {
                     : BRAND.black
               }
               strokeWidth="0.85"
-              strokeOpacity={
-                i % 3 === 0
-                  ? 0.12
-                  : i % 3 === 1
-                    ? 0.08
-                    : 0.045
-              }
-              animate={
-                reduceMotion
-                  ? undefined
-                  : { d: [pathA, pathB, pathA] }
-              }
+              strokeOpacity={i % 3 === 0 ? 0.12 : i % 3 === 1 ? 0.08 : 0.045}
+              animate={reduceMotion ? undefined : { d: [pathA, pathB, pathA] }}
               transition={{
                 duration: 19 + i * 1.8,
                 repeat: Infinity,
@@ -302,11 +269,7 @@ function VisitorBackground() {
         })}
 
         {/* Technical registration points */}
-        <g
-          stroke={BRAND.black}
-          strokeOpacity="0.13"
-          strokeWidth="0.8"
-        >
+        <g stroke={BRAND.black} strokeOpacity="0.13" strokeWidth="0.8">
           <path d="M185 155v18M176 164h18" />
           <path d="M1160 735v18M1151 744h18" />
           <path d="M860 110v14M853 117h14" />
@@ -352,9 +315,7 @@ function VisitorCard({
       <span
         aria-hidden="true"
         className={`absolute left-0 top-0 h-[3px] w-16 transition-all duration-500 group-hover:w-full ${
-          redAccent
-            ? "bg-[#982E21]"
-            : "bg-[#1C987A]"
+          redAccent ? "bg-[#982E21]" : "bg-[#1C987A]"
         }`}
       />
 
@@ -392,8 +353,6 @@ function VisitorCard({
             </h3>
           </div>
         </div>
-
-    
       </div>
 
       {/* Audience tags */}
@@ -406,9 +365,7 @@ function VisitorCard({
             <span
               aria-hidden="true"
               className={`mr-2 h-1.5 w-1.5 shrink-0 rounded-full ${
-                redAccent
-                  ? "bg-[#982E21]"
-                  : "bg-[#1C987A]"
+                redAccent ? "bg-[#982E21]" : "bg-[#1C987A]"
               }`}
             />
 
@@ -462,17 +419,13 @@ export function WhoWillYouMeetSection() {
           className="flex flex-col gap-7 border-b border-[#111111]/10 pb-8 lg:flex-row lg:items-end lg:justify-between"
         >
           {/* Left side */}
-          <motion.div
-            variants={revealVariants}
-            className="max-w-[800px]"
-          >
+          <motion.div variants={revealVariants} className="max-w-[800px]">
             <div className="mb-5 flex flex-wrap items-center gap-3">
               <span className="h-[2px] w-8 bg-[#982E21]" />
 
               <span className="text-[10px] font-extrabold uppercase tracking-[0.17em] text-[#982E21] sm:text-[11px]">
                 Visitor Demographics
               </span>
- 
             </div>
 
             <h2
@@ -489,9 +442,7 @@ export function WhoWillYouMeetSection() {
             <motion.div
               aria-hidden="true"
               className="mt-6 flex h-[3px] w-28 origin-left overflow-hidden"
-              initial={
-                reduceMotion ? false : { scaleX: 0 }
-              }
+              initial={reduceMotion ? false : { scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true }}
               transition={{
@@ -505,12 +456,10 @@ export function WhoWillYouMeetSection() {
             </motion.div>
 
             <p className="mt-5 max-w-[690px] text-[14px] font-normal leading-[1.8] text-[#666666] sm:text-[15px]">
-              Meet architects, construction professionals,
-              regional distributors and project developers
-              across Nepal. Discover products, technologies
-              and solutions for building, construction and
-              infrastructure projects at Nepal Buildcon
-              International Expo 2027.
+              Meet architects, construction professionals, regional distributors
+              and project developers across Nepal. Discover products,
+              technologies and solutions for building, construction and
+              infrastructure projects at Nepal Buildcon International Expo 2027.
             </p>
           </motion.div>
 
@@ -524,7 +473,6 @@ export function WhoWillYouMeetSection() {
               className="group inline-flex min-h-[46px] items-center justify-center gap-3 rounded-md border border-[#111111]/20 bg-white px-5 py-3 text-[11px] font-bold uppercase tracking-[0.07em] text-[#111111] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#111111] sm:text-[12px]"
             >
               Visitor Guide
-
               <span
                 aria-hidden="true"
                 className="text-[16px] transition-transform duration-300 group-hover:translate-x-1"
@@ -534,11 +482,10 @@ export function WhoWillYouMeetSection() {
             </Link>
 
             <Link
-              href="/register-to-visit"
+              href="https://exporegistration.in/nepalbuildconexpo-visitor.aspx"
               className="group inline-flex min-h-[46px] items-center justify-center gap-3 rounded-md border border-[#982E21] bg-[#982E21] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.07em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#7F241A] sm:text-[12px]"
             >
               Register to Visit
-
               <span
                 aria-hidden="true"
                 className="text-[16px] transition-transform duration-300 group-hover:translate-x-1"
@@ -554,8 +501,6 @@ export function WhoWillYouMeetSection() {
           <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#777777]">
             Meet Your Target Audience
           </span>
-
-         
         </div>
 
         {/* VISITOR CARDS — ORIGINAL 3+2 GRID */}
@@ -570,21 +515,13 @@ export function WhoWillYouMeetSection() {
           className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-6"
         >
           {VISITOR_PILLARS.map((pillar, index) => (
-            <VisitorCard
-              key={pillar.num}
-              pillar={pillar}
-              index={index}
-            />
+            <VisitorCard key={pillar.num} pillar={pillar} index={index} />
           ))}
         </motion.div>
 
         {/* PREMIUM REGISTRATION STRIP */}
         <motion.div
-          initial={
-            reduceMotion
-              ? false
-              : { opacity: 0, y: 18 }
-          }
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{
@@ -638,21 +575,18 @@ export function WhoWillYouMeetSection() {
               </h3>
 
               <p className="mt-3 max-w-[650px] text-[13px] leading-[1.75] text-white/65">
-                Register to visit Nepal Buildcon International
-                Expo 2027 and connect with construction
-                professionals, architects, contractors,
-                distributors and project decision-makers.
-                Join us from 25–28 February 2027 at
-                Bhrikuti Mandap, Kathmandu, Nepal.
+                Register to visit Nepal Buildcon International Expo 2027 and
+                connect with construction professionals, architects,
+                contractors, distributors and project decision-makers. Join us
+                from 25–28 February 2027 at Bhrikuti Mandap, Kathmandu, Nepal.
               </p>
             </div>
 
             <Link
-              href="/register-to-visit"
+              href="https://exporegistration.in/nepalbuildconexpo-visitor.aspx"
               className="group inline-flex min-h-[48px] shrink-0 items-center justify-center gap-4 self-start rounded-md border border-[#982E21] bg-[#982E21] px-6 py-3 text-[12px] font-bold uppercase tracking-[0.07em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#7F241A]"
             >
               Register to Visit
-
               <span
                 aria-hidden="true"
                 className="text-[17px] transition-transform duration-300 group-hover:translate-x-1"

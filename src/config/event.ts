@@ -113,7 +113,8 @@ export const event = {
 
   seo: {
     siteUrl: SITE_URL,
-    title: "12th Nepal Buildcon International Expo 2027 | Building & Construction",
+    title:
+      "12th Nepal Buildcon International Expo 2027 | Building & Construction",
     description:
       "Explore building materials, construction equipment and industry solutions at the 12th Nepal Buildcon International Expo 2027, 25–28 February at Bhrikuti Mandap, Kathmandu.",
     ogImage: "/images/home/nepal-buildcon-hero.jpg",
@@ -137,7 +138,8 @@ export const event = {
   brandLines: {
     main: "Explore Building and Construction Opportunities in Nepal.",
     supporting: "Building and Construction Products, Equipment and Solutions.",
-    exhibitor: "Present Your Products to Nepal's Building and Construction Market.",
+    exhibitor:
+      "Present Your Products to Nepal's Building and Construction Market.",
     visitor: "Explore Products, Meet Suppliers and Compare Solutions.",
   },
 
@@ -184,7 +186,7 @@ export const event = {
 
   cta: {
     bookStand: "/book-a-stand",
-    registerVisit: "/register-to-visit",
+    registerVisit: "https://exporegistration.in/nepalbuildconexpo-visitor.aspx",
   },
 
   routes: {
@@ -195,7 +197,7 @@ export const event = {
     whyExhibit: "/why-exhibit",
     whoShouldVisit: "/who-should-visit",
     bookStand: "/book-a-stand",
-    registerVisit: "/register-to-visit",
+    registerVisit: "https://exporegistration.in/nepalbuildconexpo-visitor.aspx",
     venue: "/venue",
     contact: "/contact",
   },
