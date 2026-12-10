@@ -1,103 +1,211 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { event } from "@/config/event";
 
-const SESSION_KEY = "nepal_buildcon_intro_shown";
-const INTRO_DURATION_MS = 1400;
+const SESSION_KEY = "nepal_buildcon_intro_v3";
+const INTRO_DURATION_MS = 1600;
 
-/** A short, once-per-tab brand introduction. This is not a loading-progress indicator. */
+// Development: show on every refresh.
+// Production: show once per tab.
+const ALWAYS_SHOW = process.env.NODE_ENV === "development";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 export function InitialSiteLoader() {
-  // Same markup on the server and the client's first render.
-  const [visible, setVisible] = useState(true);
-  const [animate, setAnimate] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    let previouslySeen = false;
+    let seen = false;
+
     try {
-      previouslySeen = sessionStorage.getItem(SESSION_KEY) === "true";
-    } catch {
-      // The intro still works when storage is unavailable.
-    }
+      seen = sessionStorage.getItem(SESSION_KEY) === "true";
+    } catch {}
 
-    if (previouslySeen) {
-      setVisible(false);
-      return;
-    }
+    if (!ALWAYS_SHOW && seen) return;
 
-    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    if (reduceMotion) {
-      setVisible(false);
-      try { sessionStorage.setItem(SESSION_KEY, "true"); } catch { /* storage disabled */ }
-      return;
-    }
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    setAnimate(true);
+    setReducedMotion(prefersReducedMotion);
+    setVisible(true);
+
     const timer = window.setTimeout(() => {
-      try { sessionStorage.setItem(SESSION_KEY, "true"); } catch { /* storage disabled */ }
+      try {
+        sessionStorage.setItem(SESSION_KEY, "true");
+      } catch {}
+
       setVisible(false);
-    }, INTRO_DURATION_MS);
+    }, prefersReducedMotion ? 800 : INTRO_DURATION_MS);
 
     return () => window.clearTimeout(timer);
   }, []);
 
   return (
-    <AnimatePresence initial={false}>
-      {visible && (
-        <motion.div
-          key="nepal-buildcon-intro"
-          aria-hidden="true"
-          initial={false}
-          exit={{ opacity: 0, y: "-6%", transition: { duration: 0.48, ease: [0.4, 0, 0.2, 1] } }}
-          className="pointer-events-none fixed inset-0 z-[99999] isolate flex items-center justify-center overflow-hidden bg-[#0B0C11] text-white"
-        >
-          {/* Refined architectural grid and subtle brand glow. */}
-          <div className="absolute inset-0 opacity-[0.055]" style={{
-            backgroundImage: "linear-gradient(to right, white 1px, transparent 1px),linear-gradient(to bottom, white 1px, transparent 1px)",
-            backgroundSize: "54px 54px",
-          }} />
-          <div className="absolute left-1/2 top-1/2 h-[360px] w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#982E21]/20 blur-[110px] sm:h-[480px] sm:w-[480px]" />
-          <div className="absolute inset-x-0 top-0 h-[3px] bg-[#982E21]" />
+    <MotionConfig reducedMotion="user">
+      <AnimatePresence>
+        {visible && (
+          <motion.div
+            key="nepal-buildcon-intro"
+            aria-hidden="true"
+            initial={{ opacity: 1 }}
+            exit={
+              reducedMotion
+                ? {
+                    opacity: 0,
+                    transition: { duration: 0.2 },
+                  }
+                : {
+                    y: "-100%",
+                    transition: {
+                      duration: 0.65,
+                      ease: [0.76, 0, 0.24, 1],
+                    },
+                  }
+            }
+            className="
+              fixed inset-0 z-[99999]
+              isolate flex items-center justify-center
+              overflow-hidden
+              bg-[#F8F7F4] text-[#171717]
+            "
+          >
+            <div className="relative w-full px-6 text-center">
 
-          <div className="relative mx-auto flex w-full max-w-[540px] flex-col items-center px-6 text-center">
-            <div className="mb-7 flex h-[76px] w-[76px] items-center justify-center rounded-2xl border border-white/15 bg-white/[0.055] shadow-[0_16px_50px_rgba(0,0,0,0.2)]">
-              <span className="font-heading text-[21px] font-extrabold tracking-[-0.07em] text-[#E6A7A0]">NB<span className="text-white">.</span></span>
-            </div>
+              {/* Edition */}
+              <motion.p
+                initial={reducedMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5 }}
+                className="
+                  mb-5 font-heading
+                  text-[10px] sm:text-[11px]
+                  font-semibold uppercase
+                  tracking-[0.32em]
+                  text-[#982E21]
+                "
+              >
+                12th Edition
+              </motion.p>
 
-            <div className="mb-4 flex items-center gap-3">
-              <span className="h-px w-7 bg-[#982E21]" />
-              <span className="font-heading text-[10px] font-bold uppercase tracking-[0.26em] text-[#E6A7A0]">12th Edition</span>
-              <span className="h-px w-7 bg-[#982E21]" />
-            </div>
+              {/* Brand name */}
+              <div className="overflow-hidden pb-2">
+                <motion.div
+                  initial={
+                    reducedMotion
+                      ? false
+                      : { y: "110%", opacity: 0 }
+                  }
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{
+                    duration: 0.8,
+                    ease: EASE,
+                  }}
+                  className="
+                    font-heading
+                    text-[clamp(2rem,7vw,5rem)]
+                    font-extrabold
+                    leading-[1.1]
+                    tracking-[-0.06em]
+                  "
+                >
+                  Nepal{" "}
+                  <span className="text-[#982E21]">
+                    Buildcon
+                  </span>
+                </motion.div>
+              </div>
 
-            <p className="font-heading text-[clamp(1.75rem,5vw,2.8rem)] font-extrabold leading-[1.12] tracking-[-0.055em]">
-              Nepal <span className="text-[#E6A7A0]">Buildcon</span>
-            </p>
-            <p className="mt-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-white/70 sm:text-[13px]">
-              International Expo 2027
-            </p>
-            <p className="mt-5 text-[12px] leading-relaxed text-white/55 sm:text-[13px]">
-              {event.dates.display} <span className="mx-2 text-[#E6A7A0]">·</span> Bhrikuti Mandap, Kathmandu
-            </p>
+              {/* Subtitle */}
+              <div className="mt-2 overflow-hidden">
+                <motion.p
+                  initial={
+                    reducedMotion
+                      ? false
+                      : { y: "100%", opacity: 0 }
+                  }
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: reducedMotion ? 0 : 0.1,
+                    ease: EASE,
+                  }}
+                  className="
+                    font-heading
+                    text-[10px] sm:text-[13px]
+                    font-medium uppercase
+                    tracking-[0.22em]
+                    sm:tracking-[0.35em]
+                    text-[#555555]
+                  "
+                >
+                  International Expo 2027
+                </motion.p>
+              </div>
 
-            <div className="mt-9 h-[2px] w-44 overflow-hidden rounded-full bg-white/10 sm:w-52">
+              {/* Brand accent */}
               <motion.div
-                className="h-full origin-left bg-[#E6A7A0]"
-                initial={false}
-                animate={{ scaleX: animate ? 1 : 0 }}
-                transition={{ duration: INTRO_DURATION_MS / 1000, ease: [0.22, 1, 0.36, 1] }}
-                style={{ scaleX: 0 }}
+                initial={
+                  reducedMotion ? false : { scaleX: 0 }
+                }
+                animate={{ scaleX: 1 }}
+                transition={{
+                  duration: 0.7,
+                  delay: reducedMotion ? 0 : 0.15,
+                  ease: EASE,
+                }}
+                className="
+                  mx-auto mt-8 mb-6
+                  h-[2px] w-12
+                  origin-center bg-[#982E21]
+                "
               />
-            </div>
-          </div>
 
-          <div className="absolute bottom-7 left-0 right-0 text-center text-[10px] font-medium uppercase tracking-[0.2em] text-white/35">
-            Building · Construction · Infrastructure
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+              {/* Dates */}
+              <motion.p
+                initial={
+                  reducedMotion ? false : { opacity: 0 }
+                }
+                animate={{ opacity: 1 }}
+                transition={{
+                  duration: 0.5,
+                  delay: reducedMotion ? 0 : 0.2,
+                }}
+                className="
+                  text-[11px] sm:text-[13px]
+                  font-medium tracking-wide
+                  text-[#777777]
+                "
+              >
+                {event.dates.display}
+              </motion.p>
+            </div>
+
+            {/* Location */}
+            <motion.p
+              initial={
+                reducedMotion ? false : { opacity: 0 }
+              }
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+              className="
+                absolute inset-x-0 bottom-8
+                text-center
+                text-[10px] font-medium uppercase
+                tracking-[0.25em]
+                text-[#888888]
+              "
+            >
+              Kathmandu, Nepal
+            </motion.p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </MotionConfig>
   );
 }
 
